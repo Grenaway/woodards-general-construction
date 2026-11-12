@@ -1,65 +1,38 @@
+
 import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Roofing, Siding & Remodeling Services in Erie, PA",
+  description:
+    "Explore roofing, siding, interior remodeling, kitchen and bathroom renovations, and snow removal from Woodards General Construction in Erie, PA. Request a free estimate.",
+};
 
 const services = [
   {
-    title: "General Construction",
-    description:
-      "Residential and commercial construction services for new projects, improvements, repairs, and upgrades.",
-  },
-  {
     title: "Roofing",
     description:
-      "Roof installation, replacement, repair, and related exterior work designed to protect your property.",
+      "Professional roof installation, repairs, and replacements to protect your home or business.",
   },
   {
     title: "Siding",
     description:
-      "Siding installation and replacement to improve appearance, durability, and protection.",
+      "Quality siding installation, repairs, and replacements to improve your property's appearance and protection.",
   },
   {
-    title: "Remodeling",
+    title: "Interior Remodeling",
     description:
-      "Interior and exterior remodeling for homes, businesses, and investment properties.",
+      "Transform your interior spaces with renovations, repairs, and improvements tailored to your needs.",
   },
   {
-    title: "Decks",
+    title: "Kitchen & Bathroom Remodeling",
     description:
-      "Deck construction, repairs, upgrades, and improvements for outdoor living spaces.",
+      "Update your kitchen or bathroom with functional, attractive renovations designed around your space.",
   },
   {
-    title: "Drywall",
+    title: "Snow Removal",
     description:
-      "Drywall installation, finishing, patching, and repair for residential and commercial spaces.",
-  },
-  {
-    title: "Flooring",
-    description:
-      "Flooring installation and replacement for a wide range of residential and commercial projects.",
-  },
-  {
-    title: "Painting",
-    description:
-      "Interior and exterior painting services for homes, businesses, rentals, and property improvements.",
-  },
-  {
-    title: "Repairs",
-    description:
-      "General repairs and maintenance solutions for damaged, worn, or outdated areas of your property.",
-  },
-  {
-    title: "Property Improvements",
-    description:
-      "Practical upgrades and improvements designed to increase function, appearance, and value.",
-  },
-  {
-    title: "Residential Construction",
-    description:
-      "Construction and improvement services tailored to homeowners and residential properties.",
-  },
-  {
-    title: "Commercial Construction",
-    description:
-      "Reliable construction and property improvement services for commercial buildings and businesses.",
+      "Dependable residential and commercial snow removal to help keep your property accessible during winter.",
   },
 ];
 
@@ -68,24 +41,38 @@ export default function ServicesPage() {
     <>
       <section className="page-hero">
         <div className="container page-hero-content">
-          <p className="page-kicker">OUR SERVICES</p>
+          <p className="page-kicker">
+            WOODARDS GENERAL CONSTRUCTION
+          </p>
 
-          <h1>Construction Services Built Around Your Project.</h1>
+          <h1>QUALITY WORK. BUILT TO LAST.</h1>
 
           <p>
-            From repairs and remodeling to larger residential and commercial
-            projects, Woodards General Construction provides practical,
-            dependable construction services throughout the Erie area.
+            From roofing and siding to interior renovations and
+            seasonal snow removal, we provide dependable
+            construction services in Erie, PA and surrounding areas.
           </p>
         </div>
       </section>
 
       <section className="services-page-section">
         <div className="container">
+          <div className="wg-section-heading">
+            <div>
+              <p className="wg-eyebrow">WHAT WE DO</p>
+              <h2>OUR SERVICES</h2>
+            </div>
+          </div>
+
           <div className="services-page-grid">
             {services.map((service, index) => (
-              <div className="services-page-card" key={service.title}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
+              <div
+                className="services-page-card"
+                key={service.title}
+              >
+                <span>
+                  {String(index + 1).padStart(2, "0")} / SERVICE
+                </span>
 
                 <h2>{service.title}</h2>
 
@@ -99,18 +86,20 @@ export default function ServicesPage() {
       <section className="services-page-cta">
         <div className="container services-page-cta-inner">
           <div>
-            <p className="section-label white-label">NEED SOMETHING ELSE?</p>
+            <p className="section-label white-label">
+              LET&apos;S GET STARTED
+            </p>
 
-            <h2>Tell Us About Your Project.</h2>
+            <h2>READY TO START YOUR PROJECT?</h2>
 
             <p>
-              Not every construction project fits neatly into a list. Tell us
-              what you need and we can discuss the best way to move forward.
+              Tell us about your project and get started
+              with a free estimate.
             </p>
           </div>
 
-          <Link href="/quote" className="btn btn-white">
-            Request a Free Quote
+          <Link href="/quote" className="wg-btn wg-btn-white">
+            REQUEST A FREE ESTIMATE
           </Link>
         </div>
       </section>

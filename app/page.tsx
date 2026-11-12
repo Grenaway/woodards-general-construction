@@ -1,175 +1,170 @@
+
+
+import Image from "next/image";
 import Link from "next/link";
+
+const services = [
+  {
+    title: "Roofing",
+    description: "Roofing installation, repairs, and replacements.",
+  },
+  {
+    title: "Siding",
+    description: "Siding installation, repairs, and replacements.",
+  },
+  {
+    title: "Interior Remodeling",
+    description: "Quality interior renovations and improvements.",
+  },
+  {
+    title: "Kitchen & Bathroom Remodeling",
+    description: "Custom kitchen and bathroom renovations.",
+  },
+  {
+    title: "Snow Removal",
+    description: "Reliable residential and commercial snow removal.",
+  },
+];
+
+const projects = [
+  "/images/FB_IMG_1725224060504.jpeg",
+  "/images/FB_IMG_1725223803832.jpeg",
+  "/images/FB_IMG_1725223878854.jpeg",
+  "/images/20240209_094030.jpeg",
+  "/images/IMG_20260410_102411260.jpeg",
+  "/images/FB_IMG_1725224154414.jpeg",
+];
 
 export default function Home() {
   return (
     <>
-      <section className="hero-modern">
-        <div className="hero-modern-left">
-          <div className="hero-modern-content">
-            <p className="hero-kicker">WOODARDS GENERAL CONSTRUCTION</p>
+      <section className="wg-hero">
+        <Image
+          src="/images/FB_IMG_1725224060504.jpeg"
+          alt="Woodards General Construction project"
+          fill
+          loading="eager"
+          fetchPriority="high"
+          sizes="100vw"
+          className="wg-hero-photo"
+        />
 
-            <h1>
-              We Build
-              <span> What Lasts.</span>
-            </h1>
+        <div className="wg-hero-overlay" />
 
-            <p className="hero-modern-text">
-              Residential and commercial construction built around quality,
-              reliability, and straightforward service.
-            </p>
+        <div className="wg-hero-content">
+          <p className="wg-eyebrow wg-eyebrow-light">
+            PROUDLY SERVING ERIE, PA &amp; SURROUNDING AREAS
+          </p>
 
-            <div className="hero-modern-buttons">
-              <Link href="/quote" className="btn btn-red">
-                Get a Free Quote
-              </Link>
+          <h1>
+            BUILDING QUALITY.
+            <br />
+            BUILDING TRUST.
+          </h1>
 
-              <Link href="/services" className="btn btn-white-outline">
-                View Our Services
-              </Link>
-            </div>
+          <p className="wg-hero-description">
+            Professional roofing, siding, interior remodeling,
+            kitchen and bathroom renovations, and snow removal.
+            Quality work with attention to detail.
+          </p>
 
-            <div className="hero-details">
-              <div>
-                <strong>Residential</strong>
-                <span>Construction & Remodeling</span>
-              </div>
+          <div className="wg-hero-actions">
+            <Link href="/quote" className="wg-btn wg-btn-red">
+              REQUEST A FREE ESTIMATE
+            </Link>
 
-              <div>
-                <strong>Commercial</strong>
-                <span>Projects & Improvements</span>
-              </div>
-
-              <div>
-                <strong>Local</strong>
-                <span>Erie, Pennsylvania Area</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="hero-modern-image">
-          <div className="hero-image-label">
-            <span>QUALITY</span>
-            <strong>BUILT IN.</strong>
-          </div>
-        </div>
-      </section>
-
-      <section className="modern-intro">
-        <div className="container modern-intro-grid">
-          <div>
-            <p className="section-label">WHAT WE DO</p>
-            <h2>Construction Done Right.</h2>
-          </div>
-
-          <div className="modern-intro-copy">
-            <p>
-              From renovations and repairs to larger residential and commercial
-              projects, Woodards General Construction delivers dependable
-              workmanship and practical solutions.
-            </p>
-
-            <Link href="/about" className="arrow-link">
-              About Woodards →
+            <Link href="/services" className="wg-btn wg-btn-outline">
+              VIEW SERVICES
             </Link>
           </div>
         </div>
+
+        <div className="wg-hero-bottom">
+          <span>WOODARDS GENERAL CONSTRUCTION</span>
+          <span>SCROLL TO EXPLORE ↓</span>
+        </div>
       </section>
 
-      <section className="modern-services">
+      <section className="wg-services">
         <div className="container">
-          <div className="modern-section-heading">
+          <div className="wg-section-heading">
             <div>
-              <p className="section-label">SERVICES</p>
-              <h2>Built for Your Property.</h2>
+              <p className="wg-eyebrow">WHAT WE DO</p>
+              <h2>OUR SERVICES</h2>
             </div>
-
-            <Link href="/services" className="arrow-link">
-              See All Services →
-            </Link>
           </div>
 
-          <div className="modern-service-list">
-            <Link href="/services" className="modern-service-row">
-              <span className="service-number">01</span>
-              <h3>General Construction</h3>
-              <span className="service-arrow">→</span>
-            </Link>
+          <div className="wg-service-grid">
+            {services.map((service, index) => (
+              <Link
+                href="/services"
+                className="wg-service-card"
+                key={service.title}
+              >
+                <div className="wg-service-content">
+                  <span>
+                    {String(index + 1).padStart(2, "0")} / SERVICE
+                  </span>
 
-            <Link href="/services" className="modern-service-row">
-              <span className="service-number">02</span>
-              <h3>Roofing & Siding</h3>
-              <span className="service-arrow">→</span>
-            </Link>
+                  <h3>{service.title}</h3>
 
-            <Link href="/services" className="modern-service-row">
-              <span className="service-number">03</span>
-              <h3>Remodeling</h3>
-              <span className="service-arrow">→</span>
-            </Link>
+                  <p>{service.description}</p>
 
-            <Link href="/services" className="modern-service-row">
-              <span className="service-number">04</span>
-              <h3>Repairs & Property Improvements</h3>
-              <span className="service-arrow">→</span>
-            </Link>
+                  <strong>LEARN MORE ↗</strong>
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="statement-section">
-        <div className="container statement-grid">
-          <div className="statement-number">01</div>
+      <section className="wg-projects">
+        <div className="container">
+          <div className="wg-section-heading">
+            <div>
+              <p className="wg-eyebrow">OUR WORK</p>
+              <h2>PROJECT SHOWCASE</h2>
+            </div>
+          </div>
 
+          <div className="wg-project-grid">
+            {projects.map((photo, index) => (
+              <div className="wg-project-photo" key={photo}>
+                <Image
+                  src={photo}
+                  alt={`Woodards General Construction project ${index + 1}`}
+                  fill
+                  sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 33vw"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="wg-final-cta">
+        <div className="container wg-final-cta-inner">
           <div>
-            <p className="section-label white-label">WHY WOODARDS</p>
+            <p className="wg-eyebrow wg-eyebrow-light">
+              LET&apos;S GET STARTED
+            </p>
 
-            <h2>
-              No unnecessary complications.
-              <br />
-              Just solid work.
-            </h2>
+            <h2>READY TO START YOUR PROJECT?</h2>
 
             <p>
-              Clear communication. Reliable service. Quality craftsmanship.
-              That's how every project should be handled.
+              Tell us what you need and request a free estimate.
             </p>
           </div>
-        </div>
-      </section>
 
-      <section className="modern-values">
-        <div className="container values-grid">
-          <div>
-            <span>01</span>
-            <h3>Quality First</h3>
-            <p>Workmanship designed to hold up long after the project is done.</p>
+          <div className="wg-final-actions">
+            <Link href="/quote" className="wg-btn wg-btn-white">
+              REQUEST A FREE ESTIMATE
+            </Link>
+
+            <a href="tel:+18144032482" className="wg-call-link">
+              CALL (814) 403-2482
+            </a>
           </div>
-
-          <div>
-            <span>02</span>
-            <h3>Reliable Service</h3>
-            <p>Clear communication throughout the entire project.</p>
-          </div>
-
-          <div>
-            <span>03</span>
-            <h3>Practical Solutions</h3>
-            <p>Construction decisions based on what your property actually needs.</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="modern-cta">
-        <div className="container modern-cta-inner">
-          <div>
-            <p className="section-label white-label">START YOUR PROJECT</p>
-            <h2>Let's Build Something.</h2>
-          </div>
-
-          <Link href="/quote" className="btn btn-white">
-            Request a Free Quote
-          </Link>
         </div>
       </section>
     </>

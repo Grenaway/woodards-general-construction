@@ -29,8 +29,8 @@ export default function Footer() {
 
           <a href="tel:+18144032482">814-403-2482</a>
 
-          <a href="mailto:stonecold3372@gmail.com">
-            stonecold3372@gmail.com
+          <a href="mailto:woodardsgeneralconstruction@gmail.com">
+            woodardsgeneralconstruction@gmail.com
           </a>
 
           <p>Serving Erie, Pennsylvania and surrounding areas</p>
