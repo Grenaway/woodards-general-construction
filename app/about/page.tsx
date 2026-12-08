@@ -13,7 +13,6 @@ const projects = [
   "/images/FB_IMG_1725224060504.jpeg",
   "/images/FB_IMG_1725223803832.jpeg",
   "/images/FB_IMG_1725223878854.jpeg",
-  "/images/20240209_094030.jpeg",
   "/images/FB_IMG_1725224154414.jpeg",
 ];
 
@@ -149,14 +148,30 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="wg-project-grid">
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns:
+                "repeat(auto-fit, minmax(min(100%, 400px), 1fr))",
+              gap: "18px",
+            }}
+          >
             {projects.map((photo, index) => (
-              <div className="wg-project-photo" key={photo}>
+              <div
+                key={photo}
+                style={{
+                  position: "relative",
+                  width: "100%",
+                  aspectRatio: "4 / 3",
+                  overflow: "hidden",
+                  background: "#eeeeee",
+                }}
+              >
                 <Image
                   src={photo}
                   alt={`Woodards General Construction project ${index + 1}`}
                   fill
-                  sizes="(max-width: 700px) 100vw, 50vw"
+                  sizes="(max-width: 850px) 100vw, 50vw"
                   style={{ objectFit: "cover" }}
                 />
               </div>
@@ -233,7 +248,10 @@ export default function AboutPage() {
               REQUEST A FREE ESTIMATE
             </Link>
 
-            <a href="tel:+18144032482" className="wg-call-link">
+            <a
+              href="tel:+18144032482"
+              className="wg-call-link"
+            >
               CALL (814) 403-2482
             </a>
           </div>
