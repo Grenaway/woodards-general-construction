@@ -1,6 +1,9 @@
 
 import Link from "next/link";
 
+const formUrl =
+  "https://docs.google.com/forms/d/e/1FAIpQLSddOR5WyG_BsfuU1Y0YXhmmliZawJbWop62K2Zf9HDx5n4rbg/viewform";
+
 export default function QuotePage() {
   return (
     <>
@@ -10,13 +13,12 @@ export default function QuotePage() {
             WOODARDS GENERAL CONSTRUCTION
           </p>
 
-          <h1>LET'S GET YOUR PROJECT STARTED.</h1>
+          <h1>LET&apos;S GET YOUR PROJECT STARTED.</h1>
 
           <p>
-            From roofing and siding to home renovations and
-            snow removal, we're here to help you take the
-            next step. Tell us what you need and request
-            your free estimate.
+            Quality construction. Professional service.
+            Tell us about your project and request your
+            free estimate today.
           </p>
         </div>
       </section>
@@ -24,23 +26,25 @@ export default function QuotePage() {
       <section className="quote-section">
         <div className="container quote-grid">
           <div className="quote-info">
-            <p className="section-label">
+            <p
+              className="section-label"
+              style={{ color: "#b32025" }}
+            >
               REQUEST A FREE ESTIMATE
             </p>
 
-            <h2>QUALITY WORK STARTS WITH A CONVERSATION.</h2>
+            <h2>LET&apos;S BUILD SOMETHING TOGETHER.</h2>
 
             <p>
-              Every property and every project is different.
-              Whether you're planning an improvement or
-              addressing an important repair, Woodards General
-              Construction is ready to learn more about
-              what you need.
+              Whether you are planning a renovation,
+              improving your property, or addressing
+              an important repair, our team is ready
+              to help.
             </p>
 
             <div className="quote-info-list">
               <div>
-                <strong>Roofing & Siding</strong>
+                <strong>Roofing &amp; Siding</strong>
                 <span>
                   Installation, repairs, and replacements
                   to protect and improve your property.
@@ -50,200 +54,98 @@ export default function QuotePage() {
               <div>
                 <strong>Interior Remodeling</strong>
                 <span>
-                  Interior renovations, including kitchen
-                  and bathroom remodeling.
+                  Quality interior renovations, including
+                  kitchen and bathroom remodeling.
                 </span>
               </div>
 
               <div>
                 <strong>Snow Removal</strong>
                 <span>
-                  Residential and commercial snow removal
-                  services.
+                  Reliable residential and commercial
+                  snow removal services.
                 </span>
               </div>
 
               <div>
                 <strong>Locally Owned</strong>
                 <span>
-                  Serving Erie, Pennsylvania and
-                  surrounding communities.
+                  Proudly serving Erie, Pennsylvania
+                  and surrounding communities.
                 </span>
               </div>
             </div>
 
-            <p style={{ marginTop: "30px" }}>
-              Prefer to speak with someone directly?
-            </p>
+            <div style={{ marginTop: "35px" }}>
+              <p>
+                Prefer to speak with someone directly?
+              </p>
 
-            <a
-              href="tel:+18144032482"
-              className="arrow-link"
-            >
-              CALL (814) 403-2482 →
-            </a>
+              <a
+                href="tel:+18144032482"
+                className="wg-btn wg-btn-red"
+              >
+                CALL (814) 403-2482
+              </a>
+
+              <p
+                style={{
+                  marginTop: "20px",
+                  fontSize: "15px",
+                  overflowWrap: "anywhere",
+                }}
+              >
+                <a href="mailto:woodardsgeneralconstruction@gmail.com">
+                  woodardsgeneralconstruction@gmail.com
+                </a>
+              </p>
+            </div>
           </div>
 
-          <form
-            className="quote-form"
-            action="https://formsubmit.co/woodardsgeneralconstruction@gmail.com"
-            method="POST"
+          <div
+            style={{
+              width: "100%",
+              minWidth: 0,
+              background: "#ffffff",
+            }}
           >
-            <input
-              type="hidden"
-              name="_subject"
-              value="New Estimate Request - Woodards General Construction"
-            />
-
-            <input
-              type="hidden"
-              name="_captcha"
-              value="false"
-            />
-
-            <input
-              type="hidden"
-              name="_template"
-              value="table"
-            />
-
-            <h2
+            <iframe
+              src={`${formUrl}?embedded=true`}
+              title="Woodards General Construction Free Estimate Request"
+              width="100%"
+              height="1100"
               style={{
-                fontSize: "28px",
-                margin: "0 0 12px",
+                border: "none",
+                display: "block",
+                width: "100%",
+                maxWidth: "100%",
               }}
             >
-              REQUEST YOUR FREE ESTIMATE
-            </h2>
+              Loading estimate form...
+            </iframe>
 
             <p
               style={{
-                color: "#555",
-                marginBottom: "30px",
-                lineHeight: "1.6",
+                textAlign: "center",
+                fontSize: "13px",
+                color: "#666666",
+                margin: "16px 0",
               }}
             >
-              Complete the form below and we'll follow up
-              to discuss your project.
-            </p>
-
-            <div className="form-row">
-              <div className="form-group">
-                <label htmlFor="name">Full Name *</label>
-
-                <input
-                  type="text"
-                  id="name"
-                  name="Name"
-                  placeholder="Your full name"
-                  autoComplete="name"
-                  required
-                />
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="phone">Phone Number *</label>
-
-                <input
-                  type="tel"
-                  id="phone"
-                  name="Phone"
-                  placeholder="Your phone number"
-                  autoComplete="tel"
-                  required
-                />
-              </div>
-            </div>
-
-            <div className="form-group">
-              <label htmlFor="email">Email Address *</label>
-
-              <input
-                type="email"
-                id="email"
-                name="email"
-                placeholder="Your email address"
-                autoComplete="email"
-                required
-              />
-            </div>
-
-            <div className="form-group">
-              <label htmlFor="address">Project Location</label>
-
-              <input
-                type="text"
-                id="address"
-                name="Project Address"
-                placeholder="Street address or city"
-                autoComplete="street-address"
-              />
-            </div>
-
-            <div className="form-group">
-              <label htmlFor="service">
-                What Service Do You Need? *
-              </label>
-
-              <select
-                id="service"
-                name="Service Requested"
-                required
-                defaultValue=""
+              Having trouble viewing the form?{" "}
+              <a
+                href={formUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  color: "#b32025",
+                  fontWeight: "bold",
+                }}
               >
-                <option value="" disabled>
-                  Select a service
-                </option>
-
-                <option value="Roofing">Roofing</option>
-
-                <option value="Siding">Siding</option>
-
-                <option value="Interior Remodeling">
-                  Interior Remodeling
-                </option>
-
-                <option value="Kitchen & Bathroom Remodeling">
-                  Kitchen & Bathroom Remodeling
-                </option>
-
-                <option value="Snow Removal">
-                  Snow Removal
-                </option>
-
-                <option value="Other">
-                  Other / Not Sure
-                </option>
-              </select>
-            </div>
-
-            <div className="form-group">
-              <label htmlFor="details">
-                Tell Us About Your Project *
-              </label>
-
-              <textarea
-                id="details"
-                name="Project Details"
-                rows={6}
-                placeholder="Describe the work you need, your goals, and any important details..."
-                required
-              />
-            </div>
-
-            <button
-              type="submit"
-              className="quote-submit"
-            >
-              SEND MY FREE ESTIMATE REQUEST
-            </button>
-
-            <p className="form-note">
-              Your information will be submitted to
-              Woodards General Construction for review
-              and follow-up.
+                Open estimate form →
+              </a>
             </p>
-          </form>
+          </div>
         </div>
       </section>
 
@@ -251,23 +153,23 @@ export default function QuotePage() {
         <div className="container wg-final-cta-inner">
           <div>
             <p className="wg-eyebrow wg-eyebrow-light">
-              HAVE QUESTIONS?
+              BUILT IN ERIE. ROOTED IN COMMUNITY.
             </p>
 
-            <h2>WE'RE HERE TO TALK ABOUT YOUR PROJECT.</h2>
+            <h2>QUALITY WORK. LASTING RESULTS.</h2>
 
             <p>
-              Get in touch with Woodards General Construction
-              to discuss your construction or remodeling needs.
+              Contact Woodards General Construction
+              to discuss your next project.
             </p>
           </div>
 
           <div className="wg-final-actions">
             <Link
-              href="/contact"
+              href="/services"
               className="wg-btn wg-btn-white"
             >
-              CONTACT US
+              EXPLORE OUR SERVICES
             </Link>
 
             <a
