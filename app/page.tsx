@@ -1,5 +1,4 @@
 
-
 import Image from "next/image";
 import Link from "next/link";
 
@@ -30,7 +29,6 @@ const projects = [
   "/images/FB_IMG_1725224060504.jpeg",
   "/images/FB_IMG_1725223803832.jpeg",
   "/images/FB_IMG_1725223878854.jpeg",
-  "/images/20240209_094030.jpeg",
   "/images/IMG_20260410_102411260.jpeg",
   "/images/FB_IMG_1725224154414.jpeg",
 ];
@@ -134,7 +132,11 @@ export default function Home() {
                   src={photo}
                   alt={`Woodards General Construction project ${index + 1}`}
                   fill
-                  sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 33vw"
+                  sizes={
+                    index < 2 || index === projects.length - 1
+                      ? "(max-width: 650px) 100vw, (max-width: 950px) 100vw, 50vw"
+                      : "(max-width: 650px) 100vw, (max-width: 950px) 50vw, 33vw"
+                  }
                 />
               </div>
             ))}
